@@ -1,0 +1,282 @@
+@import url("https://fonts.googleapis.com/css2?family=BBH+Bartle&family=Edu+NSW+ACT+Cursive:wght@400..700&family=Jersey+10&family=Montserrat:wght@300;400;700;900&family=Reem+Kufi+Fun:wght@400..700&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap");
+
+/* ================= BASE ================= */
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  text-align: center;
+  font-family: "Montserrat", sans-serif;
+  color: white;
+  transition: background 0.8s ease;
+  overflow-x: hidden;
+  width: 100%;
+  box-sizing: border-box;
+
+  /* cinematic entrance */
+  opacity: 0;
+  animation: pageFade 1.2s ease forwards;
+}
+
+.type-products {
+  content-visibility: auto;
+  contain-intrinsic-size: 100vh;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+html {
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+/* page fade */
+@keyframes pageFade {
+  to {
+    opacity: 1;
+  }
+}
+
+.result-container {
+  padding: clamp(1rem, 5vw, 2.5rem);
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* ================= TITLE ================= */
+
+.type-name {
+  font-size: clamp(2.5rem, 10vw, 4.5rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+  line-height: 1.1;
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+
+  /* animation start state */
+  opacity: 0;
+  transform: scale(0.9) translateY(30px);
+
+  animation: titleReveal 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: 0.3s;
+}
+
+@keyframes titleReveal {
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ================= DESCRIPTION ================= */
+
+.type-desc {
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(1rem, 4vw, 1.4rem);
+  font-weight: 400;
+  opacity: 0;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+
+  transform: translateY(20px);
+
+  animation: textReveal 1s ease forwards;
+  animation-delay: 0.8s;
+}
+
+@keyframes textReveal {
+  to {
+    opacity: 0.8;
+    transform: translateY(0);
+  }
+}
+
+/* ================= THEMES ================= */
+
+/* THE SELFMADE */
+body.sigma {
+  background:
+    radial-gradient(
+      circle at 20% 30%,
+      rgba(157, 78, 221, 0.15) 0%,
+      transparent 50%
+    ),
+    radial-gradient(circle at center, #0a0f1f, #000000);
+}
+
+/* AURA */
+body.aura {
+  background:
+    radial-gradient(
+      circle at 20% 30%,
+      rgba(157, 78, 221, 0.2) 0%,
+      transparent 50%
+    ),
+    radial-gradient(circle at center, #2b0040, #000000);
+}
+
+/* MINDMASTER */
+body.mindmaster {
+  background:
+    radial-gradient(
+      circle at 20% 30%,
+      rgba(0, 150, 255, 0.1) 0%,
+      transparent 50%
+    ),
+    radial-gradient(circle at center, #001f2b, #000000);
+}
+
+/* NOBLE VILLAIN */
+body.villain {
+  background:
+    radial-gradient(
+      circle at 20% 30%,
+      rgba(255, 50, 50, 0.1) 0%,
+      transparent 50%
+    ),
+    radial-gradient(circle at center, #2b0000, #000000);
+}
+
+/* ================= SMALL TYPE LABEL ================= */
+
+.typeno {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  opacity: 0.5;
+  margin-bottom: 0.5rem;
+}
+
+/* ================= SITE NAV + RESULT LAYOUT ================= */
+
+body.has-site-nav {
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.has-site-nav .all {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.result-main {
+  width: 100%;
+  padding: clamp(6rem, 12vh, 8.5rem) 1.5rem 2rem; /* Increased to accommodate larger logo */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ================= TYPE-SPECIFIC PRODUCTS ================= */
+
+.type-products {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+  text-align: center;
+}
+
+.type-products-heading {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+}
+
+.type-products-lead {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  opacity: 0.6;
+  margin-bottom: 3rem;
+  line-height: 1.5;
+}
+
+.type-products .products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+  width: 100%;
+  justify-content: center;
+}
+
+@media (max-width: 600px) {
+  .type-products .products-grid {
+    grid-template-columns: 1fr;
+    padding: 0 1rem;
+  }
+}
+
+.type-products .product-name {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.type-products .product-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+  transition:
+    border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.sigma .type-products .product-card:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-5px);
+}
+
+body.aura .type-products .product-card:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-5px);
+}
+
+body.mindmaster .type-products .product-card:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-5px);
+}
+
+body.villain .type-products .product-card:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-5px);
+}
+
+@media (max-width: 768px) {
+  .type-products .product-card {
+    backdrop-filter: none !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .result-main {
+    padding-top: 5.5rem;
+  }
+}

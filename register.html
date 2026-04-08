@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register — TypeRare.eg</title>
+    <link rel="stylesheet" href="TRAUMA.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+  <body class="auth-body">
+    <div class="all">
+      <div class="main-menu">
+        <nav class="menu-content">
+          <a href="index.html" class="nav-brand">
+            <img class="menu-logo" src="tr eye.png" alt="TypeRare home" />
+          </a>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Merch</a></li>
+            <li id="nav-auth" class="nav-auth-li"></li>
+            <li>
+              <button
+                type="button"
+                class="cart-toggle"
+                id="cart-toggle"
+                aria-label="Open cart"
+              >
+                <span class="cart-toggle-icon" aria-hidden="true">🛒</span>
+                <span class="cart-count" id="cart-count" hidden>0</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <main class="auth-main">
+        <div class="auth-card">
+          <h1 class="auth-title">Create account</h1>
+          <p class="auth-sub">
+            Join TypeRare. One quiz per account — your type stays locked.
+          </p>
+
+          <p class="auth-msg" id="auth-msg" hidden></p>
+
+          <form class="auth-form" id="form-register" autocomplete="on">
+            <div class="auth-input-group">
+              <label class="auth-label" for="reg-name">Full Name</label>
+              <input
+                class="auth-input"
+                type="text"
+                id="reg-name"
+                name="name"
+                placeholder="John Doe"
+                required
+                autocomplete="name"
+              />
+            </div>
+
+            <div class="auth-input-group">
+              <label class="auth-label" for="reg-email">Email</label>
+              <input
+                class="auth-input"
+                type="email"
+                id="reg-email"
+                name="email"
+                placeholder="name@example.com"
+                required
+                autocomplete="username"
+              />
+            </div>
+
+            <div class="auth-input-group">
+              <label class="auth-label" for="reg-password">Password</label>
+              <input
+                class="auth-input"
+                type="password"
+                id="reg-password"
+                name="password"
+                placeholder="At least 6 characters"
+                required
+                minlength="6"
+                autocomplete="new-password"
+              />
+            </div>
+
+            <div class="auth-input-group">
+              <label class="auth-label" for="reg-password2"
+                >Confirm password</label
+              >
+              <input
+                class="auth-input"
+                type="password"
+                id="reg-password2"
+                name="password2"
+                placeholder="Repeat password"
+                required
+                minlength="6"
+                autocomplete="new-password"
+              />
+            </div>
+
+            <button type="submit" class="home-btn auth-submit">
+              Create account
+            </button>
+          </form>
+
+          <p class="auth-switch">
+            Already have an account? <a href="signin.html">Sign in</a>
+          </p>
+          <p class="auth-foot"><a href="index.html">← Back to home</a></p>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <div class="footer-container">
+          <div class="footer-brand">
+            <img src="tr eye.png" alt="TypeRare" class="footer-logo" />
+            <p>
+              Rare pieces for every rare type. Defining the next generation of
+              streetwear.
+            </p>
+          </div>
+          <div class="footer-links">
+            <h4>Shop</h4>
+            <ul>
+              <li><a href="products.html">All Merch</a></li>
+              <li>
+                <a href="index.html#home-page" class="quiz-trigger"
+                  >Your Type Products</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="footer-links">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="legal.html#shipping">Shipping Info</a></li>
+              <li><a href="legal.html#returns">Returns</a></li>
+            </ul>
+          </div>
+          <div class="footer-newsletter">
+            <h4>Stay Rare</h4>
+            <p>Get early access to drops.</p>
+            <form class="newsletter-form">
+              <input type="email" placeholder="Email Address" required />
+              <button type="submit" class="newsletter-btn">JOIN</button>
+            </form>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 TypeRare.eg — All Rights Reserved.</p>
+          <div class="social-icons">
+            <a
+              href="https://instagram.com/typerare.eg"
+              class="social-icon instagram"
+              target="_blank"
+            >
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a
+              href="https://tiktok.com/@typerare.eg"
+              class="social-icon tiktok"
+              target="_blank"
+            >
+              <i class="fab fa-tiktok"></i>
+            </a>
+          </div>
+        </div>
+      </footer>
+
+      <div class="cart-backdrop" id="cart-backdrop" aria-hidden="true"></div>
+      <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart">
+        <div class="cart-drawer-head">
+          <h2 class="cart-drawer-title">Cart</h2>
+          <button
+            type="button"
+            class="cart-close"
+            id="cart-close"
+            aria-label="Close cart"
+          >
+            ×
+          </button>
+        </div>
+        <p class="cart-empty" id="cart-empty">Your cart is empty.</p>
+        <div class="cart-lines" id="cart-lines"></div>
+        <div class="cart-footer">
+          <div class="cart-subtotal-row">
+            <span>Subtotal</span>
+            <strong id="cart-subtotal">EGP 0</strong>
+          </div>
+          <button
+            type="button"
+            class="home-btn cart-checkout"
+            id="cart-checkout"
+            disabled
+          >
+            Checkout
+          </button>
+          <div class="cart-drawer-socials">
+            <a
+              href="https://instagram.com/typerare.eg"
+              target="_blank"
+              class="cart-social-icon instagram"
+              aria-label="Instagram"
+            >
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a
+              href="https://tiktok.com/@typerare.eg"
+              target="_blank"
+              class="cart-social-icon tiktok"
+              aria-label="TikTok"
+            >
+              <i class="fab fa-tiktok"></i>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="auth.js"></script>
+    <script src="cart.js"></script>
+    <script>
+      (function () {
+        if (!window.TypeRareAuth) {
+          var m = document.getElementById("auth-msg");
+          if (m) {
+            m.textContent =
+              "Account system did not load. Open the folder with a local server (e.g. VS Code Live Server) or check the browser console.";
+            m.hidden = false;
+            m.className = "auth-msg is-error";
+          }
+          return;
+        }
+
+        if (TypeRareAuth.getCurrentUser()) {
+          window.location.replace("index.html");
+          return;
+        }
+
+        var formReg = document.getElementById("form-register");
+        var msg = document.getElementById("auth-msg");
+
+        function showMsg(text, isErr) {
+          msg.textContent = text;
+          msg.hidden = false;
+          msg.className = "auth-msg" + (isErr ? " is-error" : " is-ok");
+        }
+
+        function hideMsg() {
+          msg.hidden = true;
+        }
+
+        formReg.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          hideMsg();
+          var name = document.getElementById("reg-name").value;
+          var email = document.getElementById("reg-email").value;
+          var p1 = document.getElementById("reg-password").value;
+          var p2 = document.getElementById("reg-password2").value;
+          if (p1 !== p2) {
+            showMsg("Passwords do not match.", true);
+            return;
+          }
+          try {
+            await TypeRareAuth.register(email, p1, name);
+            window.location.href = "index.html";
+          } catch (err) {
+            showMsg((err && err.message) || "Could not register.", true);
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

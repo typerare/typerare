@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta
+      name="description"
+      content="Discover your rare personality type on TypeRare."
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Type — MINDMASTER</title>
+    <meta
+      name="description"
+      content="Discover your rare personality type on TypeRare. You are MINDMASTER - Precision and clarity, gear for the thinker."
+    />
+    <link rel="stylesheet" href="TRAUMA.css" />
+    <link rel="stylesheet" href="result.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+
+  <body class="mindmaster has-site-nav">
+    <div class="all">
+      <div class="main-menu">
+        <nav class="menu-content">
+          <a href="index.html" class="nav-brand">
+            <img class="menu-logo" src="tr eye.png" alt="TypeRare home" />
+          </a>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Merch</a></li>
+            <li id="nav-auth" class="nav-auth-li"></li>
+            <li>
+              <button
+                type="button"
+                class="cart-toggle"
+                id="cart-toggle"
+                aria-label="Open cart"
+              >
+                <span class="cart-toggle-icon" aria-hidden="true">🛒</span>
+                <span class="cart-count" id="cart-count" hidden>0</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <main class="result-main">
+        <div class="result-container">
+          <h1 class="type-name">
+            <span class="typeno"> type 03</span><br />THE<br />MINDMASTER
+          </h1>
+          <p class="type-desc">
+            Logic is your weapon. Understanding the world is your game.
+          </p>
+        </div>
+      </main>
+
+      <section
+        class="type-products"
+        id="type-shop"
+        aria-labelledby="mind-products-heading"
+      >
+        <h2 id="mind-products-heading" class="type-products-heading">
+          Made for MINDMASTER
+        </h2>
+        <p class="type-products-lead">
+          Precision and clarity — gear for the thinker.
+        </p>
+        <div class="products-grid" id="type-products-grid"></div>
+      </section>
+
+      <div class="cart-backdrop" id="cart-backdrop" aria-hidden="true"></div>
+      <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart">
+        <div class="cart-drawer-head">
+          <h2 class="cart-drawer-title">Cart</h2>
+          <button
+            type="button"
+            class="cart-close"
+            id="cart-close"
+            aria-label="Close cart"
+          >
+            ×
+          </button>
+        </div>
+        <p class="cart-empty" id="cart-empty">Your cart is empty.</p>
+        <div class="cart-lines" id="cart-lines"></div>
+        <div class="cart-footer">
+          <div class="cart-subtotal-row">
+            <span>Subtotal</span>
+            <strong id="cart-subtotal">EGP 0</strong>
+          </div>
+          <button
+            type="button"
+            class="home-btn cart-checkout"
+            id="cart-checkout"
+            disabled
+          >
+            Checkout
+          </button>
+          <div class="cart-drawer-socials">
+            <a
+              href="https://instagram.com/typerare.eg"
+              target="_blank"
+              class="cart-social-icon instagram"
+              aria-label="Instagram"
+            >
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a
+              href="https://tiktok.com/@typerare.eg"
+              target="_blank"
+              class="cart-social-icon tiktok"
+              aria-label="TikTok"
+            >
+              <i class="fab fa-tiktok"></i>
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <div class="footer-container">
+          <div class="footer-brand">
+            <img src="tr eye.png" alt="TypeRare" class="footer-logo" />
+            <p>
+              Rare pieces for every rare type. Defining the next generation of
+              streetwear.
+            </p>
+          </div>
+          <div class="footer-links">
+            <h4>Shop</h4>
+            <ul>
+              <li><a href="products.html">All Merch</a></li>
+              <li>
+                <a href="index.html#home-page" class="quiz-trigger"
+                  >Your Type Products</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="footer-links">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="legal.html#shipping">Shipping Info</a></li>
+              <li><a href="legal.html#returns">Returns</a></li>
+            </ul>
+          </div>
+          <div class="footer-newsletter">
+            <h4>Stay Rare</h4>
+            <p>Get early access to drops.</p>
+            <form class="newsletter-form">
+              <input type="email" placeholder="Email Address" required />
+              <button type="submit" class="newsletter-btn">JOIN</button>
+            </form>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 TypeRare.eg — All Rights Reserved.</p>
+          <div class="social-icons">
+            <a
+              href="https://instagram.com/typerare.eg"
+              class="social-icon instagram"
+              target="_blank"
+            >
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a
+              href="https://tiktok.com/@typerare.eg"
+              class="social-icon tiktok"
+              target="_blank"
+            >
+              <i class="fab fa-tiktok"></i>
+            </a>
+          </div>
+        </div>
+      </footer>
+
+      <!-- Size Guide Modal -->
+      <div
+        id="size-guide-modal"
+        class="modal-backdrop"
+        onclick="if (event.target === this) closeSizeGuide();"
+      >
+        <div class="modal-content">
+          <span class="modal-close" onclick="closeSizeGuide()">&times;</span>
+          <h2
+            style="
+              font-family: &quot;Montserrat&quot;, sans-serif;
+              font-weight: 900;
+              text-transform: uppercase;
+              letter-spacing: 0.1em;
+              margin-bottom: 1rem;
+            "
+          >
+            Size Guide
+          </h2>
+          <p
+            style="
+              font-family: &quot;Rubik&quot;, sans-serif;
+              opacity: 0.7;
+              font-size: 0.9rem;
+            "
+          >
+            All measurements are in cm. Our fit is standard streetwear (slightly
+            oversized).
+          </p>
+          <table class="size-guide-table">
+            <thead>
+              <tr>
+                <th>Size</th>
+                <th>Chest</th>
+                <th>Length</th>
+                <th>Sleeve</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>S</td>
+                <td>54</td>
+                <td>70</td>
+                <td>22</td>
+              </tr>
+              <tr>
+                <td>M</td>
+                <td>57</td>
+                <td>72</td>
+                <td>23</td>
+              </tr>
+              <tr>
+                <td>L</td>
+                <td>60</td>
+                <td>74</td>
+                <td>24</td>
+              </tr>
+              <tr>
+                <td>XL</td>
+                <td>63</td>
+                <td>76</td>
+                <td>25</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin-top: 2rem; font-size: 0.8rem; opacity: 0.5">
+            * Note: Some items like caps and accessories are One Size.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="auth.js"></script>
+    <script src="result.js"></script>
+    <script src="cart.js"></script>
+  </body>
+</html>
